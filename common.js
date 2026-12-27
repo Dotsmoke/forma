@@ -4,7 +4,7 @@ const CONFIG={
   /* Paste your deployed Google Apps Script web-app URL here (see Code.gs). Leave '' to use the demo products below. */
   SHEET_API_URL:'https://script.google.com/macros/s/AKfycbxmKGi8uX5raJzIzdiAPQyfQ6J89TJjFHE9Mz_AjCUL8Gg-iX3VcLU2LJ8e9A4-0pIM/exec',
   BRAND:'Marsuki',FREE_SHIP_ABOVE:999,SHIPPING:60,
-  UPI_ID:'yourname@upi',EMAIL:'hello@example.com',PHONE:'+91 00000 00000',WHATSAPP:'910000000000',ADDRESS:'Alappuzha, Kerala, India'};
+  /*UPI_ID:'yourname@upi',*/EMAIL:'marsukipltd@gmail.com',PHONE:'+917594050580',WHATSAPP:'+17867663687',ADDRESS:'Alappuzha, Kerala, India'};
 /* Demo products, used only when SHEET_API_URL is empty or fails. Sheet columns: id, name, price, mrp, image, category, description, Recommended */
 const U=id=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=800&q=70`;
 const DEMO=[
