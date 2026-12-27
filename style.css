@@ -12,20 +12,38 @@ p{color:var(--mute)}a{color:inherit}.sr{position:absolute;width:1px;height:1px;o
 /* ---- Header & navigation ---- */
 .hdr{position:sticky;top:0;z-index:30;background:rgba(244,245,236,.96);backdrop-filter:blur(8px);border-bottom:var(--bd)}
 .hdr-in{display:flex;align-items:center;gap:12px;min-height:var(--hh)}
+/* Desktop logo */
 .logo {
     display: flex;
     align-items: center;
-    width: 160px;
-    height: 45px;
+    justify-content: center;
+    width: 150px;
+    height: 65px;
     background-image: url("images/logo.png");
     background-repeat: no-repeat;
-    background-position: left center;
-    background-size: contain;
+    background-position: center;
+    background-size: 170% auto;
+    text-decoration: none;
     font-size: 0;
+    flex-shrink: 0;
 }
 
 .logo i {
     display: none;
+}
+
+/* Mobile logo */
+@media (max-width: 768px) {
+    .logo {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 125px;
+        height: 60px;
+        background-position: center;
+        background-size: 170% auto;
+        margin: 0;
+    }
 }
 .dnav{display:flex;gap:26px;margin-left:28px;flex:1}.dnav a{text-decoration:none;font-weight:500;font-size:.95rem;padding:6px 0;background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 2px no-repeat;transition:background-size .25s}.dnav a:hover,.dnav a[aria-current=page]{background-size:100% 2px}
 .acts{display:flex;gap:4px;margin-left:auto}.dnav+.acts{margin-left:0}
