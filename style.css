@@ -157,3 +157,8 @@ body{padding-bottom:calc(var(--bbh) + env(safe-area-inset-bottom))}
 .policy h3{font-size:1.2rem;color:var(--moss);margin:22px 0 8px}.policy p{margin-bottom:10px}.policy ul{padding-left:20px;color:var(--mute)}.policy li{margin-bottom:8px}.policy li b{color:var(--ink)}
 .policy .sec{padding-block:28px;border-bottom:var(--bd)}.policy a.chip{display:inline-flex;align-items:center;text-decoration:none}
 .legal{font-size:.85rem;text-align:center}.legal a{color:var(--leaf-d)}
+/* ---- Toast: fully hidden until shown ---- */
+.toast{visibility:hidden;opacity:0;transition:transform .3s,opacity .3s,visibility 0s .3s}.toast.show{visibility:visible;opacity:1;transition:transform .3s,opacity .3s}
+/* ---- Cart remove button ---- */
+.line .rm{display:block;margin:4px 0 0 auto;padding:6px 0;min-height:36px}
+@media(max-width:480px){.line .sub{display:flex;align-items:center;justify-content:space-between;gap:12px}.line .rm{margin:0}}
