@@ -18,7 +18,10 @@ const DEMO=[
 ['Sesame Abhyanga Oil',699,849,'photo-1590779033100-9f60a05a013d','Oils','Herb-infused sesame oil for daily self-massage.','']
 ].map(r=>({id:r[0],name:r[0],price:r[1],mrp:r[2],image:U(r[3]),category:r[4],description:r[5],Recommended:r[6]}));
 DEMO[1].availableSizes='25 bags, 50 bags';
-const HERO=U('photo-1515377905703-c4788e51af15'),HERO2=U('photo-1556228720-195a672e8a03');
+/* Text that scrolls across the top of every page */
+const NOTICES=['Herbs sourced with care, prepared the traditional way',`Free delivery above ₹${CONFIG.FREE_SHIP_ABOVE}`,'Cash on delivery available'];
+/* The 3 home page slides: replace with your own photos, e.g. 'images/slide1.jpg' */
+const SLIDES=[U('photo-1515377905703-c4788e51af15'),U('photo-1544787219-7f47ccb76574'),U('photo-1608571423902-eed4a5ad8108')];
 
 /* ================= HELPERS ================= */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -44,7 +47,7 @@ function chrome(){
   const cur=p=>PAGE===p?' aria-current="page"':'';
   const dl=LINKS.map(l=>`<a href="${l[0]}"${cur(l[3])}>${l[1]}</a>`).join('');
   const ml=LINKS.concat([['wishlist.html','Wishlist','fa-heart','wishlist'],['cart.html','Cart','fa-basket-shopping','cart']]).map(l=>`<a class="ml" href="${l[0]}"${cur(l[3])}><i class="fa-solid ${l[2]}"></i>${l[1]}</a>`).join('');
-  document.body.insertAdjacentHTML('afterbegin',`<div class="strip">Herbs sourced with care, prepared the traditional way.</div>
+  document.body.insertAdjacentHTML('afterbegin',`<div class="strip"><div class="marq">${[0,1].map(i=>`<span${i?' aria-hidden="true"':''}>${NOTICES.map(n=>`<em>${esc(n)}</em>`).join('')}</span>`).join('')}</div></div>
 <header class="hdr" id="hdr"><div class="wrap hdr-in">
 <button class="ib menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><i class="fa-solid fa-bars"></i></button>
 <a class="logo" href="index.html" aria-label="${CONFIG.BRAND} home"><i class="fa-solid fa-leaf"></i><span>${CONFIG.BRAND}</span></a>
@@ -54,13 +57,15 @@ function chrome(){
 <a class="ib" href="cart.html" aria-label="Cart"><i class="fa-solid fa-basket-shopping"></i><b data-cc></b></a></div></div>
 <div class="sbar" id="sbar" hidden><div class="wrap"><form id="sform" role="search"><label class="sr" for="q">Search products</label><input id="q" type="search" placeholder="Search herbs, oils, teas" autocomplete="off"><button class="btn" type="submit">Search</button></form></div></div></header>
 <div class="scrim" id="scrim" hidden></div>
-<aside class="mnav" id="mnav" aria-label="Menu"><div class="mnav-h"><a class="logo" href="index.html"><i class="fa-solid fa-leaf"></i>${CONFIG.BRAND}</a><button class="ib" id="menuClose" type="button" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button></div>${ml}<div class="mnav-f"><p>${esc(CONFIG.EMAIL)}<br>${esc(CONFIG.PHONE)}</p></div></aside>`);
+<aside class="mnav" id="mnav" aria-label="Menu"><div class="mnav-h"><a class="logo" href="index.html"><i class="fa-solid fa-leaf"></i>${CONFIG.BRAND}</a><button class="ib" id="menuClose" type="button" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button></div>${ml}<div class="mnav-f"><p><a href="policies.html">Our policies</a></p><p>${esc(CONFIG.EMAIL)}<br>${esc(CONFIG.PHONE)}</p></div></aside>`);
   document.body.insertAdjacentHTML('beforeend',`<footer class="foot"><div class="wrap fgrid">
 <div><a class="logo" href="index.html"><i class="fa-solid fa-leaf"></i>${CONFIG.BRAND}</a><p>Ayurvedic herbs, oils and rituals for everyday balance.</p></div>
 <div><h4>Shop</h4><a href="index.html#shop">All products</a><a href="wishlist.html">Wishlist</a><a href="cart.html">Cart</a></div>
-<div><h4>Company</h4><a href="about.html">About us</a><a href="contact.html">Contact us</a><a href="index.html">Home</a></div>
+<div><h4>Company</h4><a href="about.html">About us</a><a href="contact.html">Contact us</a><a href="policies.html#privacy">Privacy policy</a><a href="policies.html#refund">Refund policy</a><a href="policies.html#shipping">Delivery &amp; shipping</a><a href="policies.html#terms">Terms and conditions</a></div>
 <div><h4>Reach us</h4><a href="mailto:${esc(CONFIG.EMAIL)}">${esc(CONFIG.EMAIL)}</a><a href="tel:${esc(CONFIG.PHONE.replace(/\s/g,''))}">${esc(CONFIG.PHONE)}</a><p>${esc(CONFIG.ADDRESS)}</p></div></div>
 <p class="wrap copy">© ${new Date().getFullYear()} ${CONFIG.BRAND}. Traditional wellness products; not intended to diagnose, treat or cure any disease. <a class="adm" href="admin.html" aria-label="Admin sign in"><i class="fa-solid fa-lock"></i></a></p></footer>`);
+  const bb=[['index.html','Home','fa-house','home'],['index.html#shop','Shop','fa-store','shop'],['wishlist.html','Wishlist','fa-heart','wishlist','data-wc'],['cart.html','Cart','fa-basket-shopping','cart','data-cc'],['contact.html','Contact','fa-envelope','contact']];
+  document.body.insertAdjacentHTML('beforeend',`<nav class="bbar" aria-label="Quick links">${bb.map(l=>`<a href="${l[0]}"${cur(l[3])}><span class="bi"><i class="fa-solid ${l[2]}"></i>${l[4]?`<b ${l[4]}></b>`:''}</span>${l[1]}</a>`).join('')}</nav>`);
   menuInit();searchInit();badges();
 }
 /* Mobile menu: lives OUTSIDE <header>, because a fixed element inside a backdrop-filter parent is positioned against that parent, not the screen. */
@@ -80,6 +85,19 @@ function searchInit(){const btn=$('#searchBtn'),bar=$('#sbar'),q=$('#q');
 function badges(){const n=getCart().reduce((s,i)=>s+(i.qty||1),0),w=getWish().length;
   $$('[data-cc]').forEach(b=>{b.textContent=n||'';b.dataset.n=n});$$('[data-wc]').forEach(b=>{b.textContent=w||'';b.dataset.n=w})}
 
+/* ================= SWIPE / SLIDES ================= */
+const dots=n=>`<div class="dots" aria-hidden="true">${'<i></i>'.repeat(n)}</div>`;
+const at=t=>Math.round(t.scrollLeft/(t.clientWidth||1));
+function mark(t){const d=t.closest('.pimgw,.slider').querySelector('.dots');if(d)[...d.children].forEach((x,i)=>x.classList.toggle('on',i===at(t)))}
+/* scroll events don't bubble, so listen in the capture phase (covers cards added later) */
+document.addEventListener('scroll',e=>{const t=e.target;if(t.classList&&(t.classList.contains('track')||t.classList.contains('ptrack')))mark(t)},true);
+function heroSlider(){const t=$('#heroTrack');if(!t)return;
+  t.innerHTML=SLIDES.map((u,i)=>`<img src="${esc(u)}" alt=""${i?' loading="lazy"':''} onerror="this.classList.add('bad')">`).join('');
+  t.insertAdjacentHTML('afterend',dots(SLIDES.length));mark(t);
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  let timer;const stop=()=>clearInterval(timer),go=()=>{stop();timer=setInterval(()=>{if(!document.hidden)t.scrollTo({left:(at(t)+1)%SLIDES.length*t.clientWidth,behavior:'smooth'})},3500)};
+  t.addEventListener('touchstart',stop,{passive:true});t.addEventListener('touchend',go,{passive:true});t.addEventListener('touchcancel',go,{passive:true});go()}
+
 /* ================= DATA (Google Sheet via Apps Script) ================= */
 async function loadProducts(){
   let rows=null;
@@ -88,7 +106,7 @@ async function loadProducts(){
 
 /* ================= CARDS ================= */
 function card(p){const off=p.mrp?Math.round(100-p.price/p.mrp*100):0,w=getWish().some(x=>x.id===p.id);const id=esc(p.id);
-  return `<article class="card"><div class="pimgw"><div class="pimg" data-view="${id}"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.classList.add('bad')"></div>${p.recommended?'<span class="tag">Recommended</span>':''}<button class="ib wish" type="button" data-wish="${id}" aria-pressed="${w}" aria-label="${w?'Remove':'Add'} ${esc(p.name)} ${w?'from':'to'} wishlist"><i class="fa-solid fa-heart"></i></button></div>
+  return `<article class="card"><div class="pimgw"><div class="pimg" data-view="${id}">${p.images&&p.images.length>1?`<div class="ptrack">${p.images.map(u=>`<img src="${esc(u)}" alt="${esc(p.name)}" loading="lazy" onerror="this.classList.add('bad')">`).join('')}</div>`:`<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.classList.add('bad')">`}</div>${p.images&&p.images.length>1?dots(p.images.length).replace('<i>','<i class="on">'):''}${p.recommended?'<span class="tag">Recommended</span>':''}<button class="ib wish" type="button" data-wish="${id}" aria-pressed="${w}" aria-label="${w?'Remove':'Add'} ${esc(p.name)} ${w?'from':'to'} wishlist"><i class="fa-solid fa-heart"></i></button></div>
 <span class="cat-l">${esc(p.category)}</span><h3 data-view="${id}">${esc(p.name)}</h3>
 <div class="price">${inr(p.price)}${p.mrp?`<s>${inr(p.mrp)}</s> <small>${off}% off</small>`:''}</div>
 <div class="crow"><button class="btn" type="button" data-add="${id}"><i class="fa-solid fa-cart-plus"></i>${p.sizes.length?'Select size':'Add to cart'}</button></div></article>`}
@@ -127,7 +145,7 @@ function quick(p){let m=$('#modal');if(!m){m=document.createElement('div');m.id=
   const last=document.activeElement,off=p.mrp?Math.round(100-p.price/p.mrp*100):0,imgs=p.images.length?p.images:[''],d=fmtDesc(p.description),inWish=()=>getWish().some(x=>x.id===p.id);
   let size=p.sizes[0]||'',qty=1;
   m.innerHTML=`<div class="mbox"><div class="xw"><button class="ib x" type="button" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div><div class="grab" aria-hidden="true"><span></span></div>
-<div class="mgal"><div class="mmain" id="mMain"><img src="${esc(imgs[0])}" alt="${esc(p.name)}" onerror="this.classList.add('bad')">${off?`<span class="mbadge">${off}% off</span>`:''}<button class="ib mwish" id="mWish" type="button" aria-pressed="${inWish()}" aria-label="Save to wishlist"><i class="fa-solid fa-heart"></i></button></div>${imgs.length>1?`<div class="thumbs">${imgs.map((u,i)=>`<button type="button" class="th" data-u="${esc(u)}" aria-pressed="${i===0}" aria-label="Show image ${i+1}"><img src="${esc(u)}" alt="" onerror="this.classList.add('bad')"></button>`).join('')}</div>`:''}</div>
+<div class="mgal"><div class="mmain" id="mMain"><div class="gtrack" id="gTrack">${imgs.map(u=>`<img src="${esc(u)}" alt="${esc(p.name)}" onerror="this.classList.add('bad')">`).join('')}</div>${off?`<span class="mbadge">${off}% off</span>`:''}<button class="ib mwish" id="mWish" type="button" aria-pressed="${inWish()}" aria-label="Save to wishlist"><i class="fa-solid fa-heart"></i></button></div>${imgs.length>1?`<div class="thumbs">${imgs.map((u,i)=>`<button type="button" class="th" data-u="${esc(u)}" aria-pressed="${i===0}" aria-label="Show image ${i+1}"><img src="${esc(u)}" alt="" onerror="this.classList.add('bad')"></button>`).join('')}</div>`:''}</div>
 <div class="minfo"><div class="mscroll"><span class="mcat">${esc(p.category)}</span><h2 id="mT">${esc(p.name)}</h2>
 <div class="mprice"><b>${inr(p.price)}</b>${p.mrp?`<s>${inr(p.mrp)}</s><small>${off}% off</small>`:''}</div>
 <div class="mdesc${d.long?' clip':''}" id="mDesc">${d.html}</div>${d.long?'<button class="more" type="button" id="mMore" aria-expanded="false">Read more<i class="fa-solid fa-chevron-down"></i></button>':''}
@@ -140,10 +158,11 @@ ${p.sizes.length?`<p class="mlabel">Choose size</p><div class="sizes" role="grou
   const close=()=>{m.hidden=true;document.documentElement.classList.remove('lock');document.removeEventListener('keydown',esc_);last&&last.focus&&last.focus()},esc_=e=>{if(e.key==='Escape')close()};
   document.addEventListener('keydown',esc_);
   m.onclick=e=>{if(e.target===m||e.target.closest('.x'))return close();
-    const th=e.target.closest('.th');if(th){const im=$('#mMain img',m);im.src=th.dataset.u;im.classList.remove('bad');$$('.th',m).forEach(b=>b.setAttribute('aria-pressed',b===th))}
+    const th=e.target.closest('.th');if(th){const g=$('#gTrack',m);g.scrollTo({left:$$('.th',m).indexOf(th)*g.clientWidth,behavior:'smooth'})}
     const z=e.target.closest('[data-size]');if(z){size=z.dataset.size;$$('[data-size]',m).forEach(b=>b.setAttribute('aria-pressed',b===z))}
     const q=e.target.closest('[data-q]');if(q){qty=Math.max(1,Math.min(10,qty+ +q.dataset.q));sync()}
     if(e.target.closest('#mMore')){const b=$('#mMore',m),c=$('#mDesc',m).classList.toggle('clip');b.setAttribute('aria-expanded',!c);b.firstChild.textContent=c?'Read more':'Show less';b.classList.toggle('open',!c)}};
+  const gt=$('#gTrack',m);gt.scrollLeft=0;gt.addEventListener('scroll',()=>$$('.th',m).forEach((b,i)=>b.setAttribute('aria-pressed',i===at(gt))),{passive:true});
   /* swipe the handle down to dismiss (mobile sheet) */
   const g=$('.grab',m),bx=$('.mbox',m);let y0=0,dy=0;
   g.addEventListener('touchstart',e=>{y0=e.touches[0].clientY;dy=0;bx.style.transition='none'},{passive:true});
@@ -175,7 +194,7 @@ function renderShop(keepScroll){
   $('#status').textContent=`${l.length} product${l.length===1?'':'s'}`+(q?` for “${state.q.trim()}”`:'')}
 async function initHome(){
   $('#recProducts').innerHTML=skeletons(3);$('#allProducts').innerHTML=skeletons(Math.min(8,read('lastCount',4)));
-  $('#heroImg').style.setProperty('--img',`url(${HERO})`);$('#heroImg2').style.setProperty('--img',`url(${HERO2})`);
+  heroSlider();
   ALL=await loadProducts();renderShop();
   if(!ALL.length)$('#allProducts').innerHTML='<div class="empty"><h3>No products yet</h3><p>Check back soon.</p></div>'}
 
@@ -217,7 +236,8 @@ function initCheckout(){const c=getCart(),box=$('#coBox');
     if(v.address.trim().length<10)return err('Enter your full delivery address with pincode.');
     if(pm()==='UPI'&&v.txn.trim().length<6)return err('Enter the UPI transaction ID after you pay.');
     /* The server re-reads prices from the Products sheet and saves the order (action=createOrder). */
-    const data={Name:v.name.trim(),Address:v.address.trim(),Phone:v.phone.trim(),'Payment Method':pm()==='UPI'?'UPI':'Cash on Delivery','Transaction ID':pm()==='UPI'?v.txn.trim():'',
+    /* The order server asks for an email, so the shop's own address is sent; customers aren't asked for one. */
+    const data={Name:v.name.trim(),Email:CONFIG.EMAIL,Address:v.address.trim(),Phone:v.phone.trim(),'Payment Method':pm()==='UPI'?'UPI':'Cash on Delivery','Transaction ID':pm()==='UPI'?v.txn.trim():'',
       cart:c.map(i=>({id:i.id,name:i.name,size:i.size||'',qty:i.qty}))};
     const btn=f.querySelector('[type=submit]');btn.disabled=true;m.className='fmsg';m.textContent='Placing your order…';
     try{let id='DEMO-'+Date.now().toString(36).toUpperCase();

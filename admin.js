@@ -26,6 +26,7 @@ const NUM_=/^\d{1,2}[.)]\s+/,BUL_=/^[*•\-–—·▪●]\s+/;
 /* ================= CONFIG ================= */
 /* Same web-app URL you use in common.js (CONFIG.SHEET_API_URL) */
 const API='https://script.google.com/macros/s/AKfycbxmKGi8uX5raJzIzdiAPQyfQ6J89TJjFHE9Mz_AjCUL8Gg-iX3VcLU2LJ8e9A4-0pIM/exec';
+const SHOP_EMAIL='marsukipltd@gmail.com'; /* placeholder on orders placed without an email */
 const ORDER_STATUSES=['New','Confirmed','Packed','Shipped','Delivered','Cancelled'];
 
 /* ================= HELPERS ================= */
@@ -86,6 +87,8 @@ function renderOrders(){
 <div class="o-tot"><b>${inr(num(g(o,'Subtotal')))}</b><small>${esc(g(o,'Payment Method'))}${pendingPay(o)?' · <span style="color:var(--rose);font-weight:600">verify payment</span>':''}</small></div><span class="pill st-${stKey(o).toLowerCase()}">${esc(stKey(o))}</span></button>`}).join(''):`<div class="empty"><h3>${S.orders.length?'No matching orders':'No orders yet'}</h3><p>${S.orders.length?'Try another search or status.':'New orders from your shop will show up here.'}</p></div>`;
   $$('.orow').forEach(b=>b.onclick=()=>openOrder(+b.dataset.o))}
 
+/* "Jan 5, 2027, 3:40 pm" from the sheet's date; other formats are shown as stored */
+const when=v=>/^\d{4}-\d\d-\d\dT/.test(v)?new Date(v).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}):String(v);
 const waNum=p=>{let d=String(p).replace(/\D/g,'');if(d.length===10)d='91'+d;return d};
 function openOrder(row){
   const o=S.orders.find(x=>x._row===row);if(!o)return;const st=stKey(o),phone=String(g(o,'Phone')),name=g(o,'Name'),id=g(o,'Order ID')||row;
@@ -93,12 +96,15 @@ function openOrder(row){
   const extra=Object.keys(o).filter(k=>k!=='_row'&&!handled.includes(nk(k))&&String(o[k]).trim());
   const addr=[g(o,'Address'),g(o,'Address Line 2'),[g(o,'City'),g(o,'State / Province'),g(o,'Postal Code')].filter(Boolean).join(', '),g(o,'Country')].filter(x=>String(x).trim()).join('\n');
   const lines=itemLines(o).map(l=>{const m=l.match(/^(.*?)\s*=\s*(₹\s*[\d,.]+)\s*$/);return m?`<div class="li"><span>${esc(m[1])}</span><b>${esc(m[2])}</b></div>`:`<div class="li"><span>${esc(l)}</span></div>`}).join('');
-  const msg=`Hello ${name}, this is Marsuki. Regarding your order #${id}.`,pend=pendingPay(o),ps=String(g(o,'Payment Status')),ss=String(g(o,'Shipping Status'));
+  const placed=when(g(o,'Date')),msg=st==='Cancelled'?`Hello ${name}, this is Marsuki. Regarding your order #${id}.`:`Hello ${name}
+Thank you for doing business with Marsuki Ayurveda.
+Your order #${id}${placed?' ('+placed+')':''} with Marsuki Ayurveda is confirmed. We’ll notify you as soon as it is packed and dispatched.
+Delivery address: ${addr.replace(/\n/g,', ')}`,pend=pendingPay(o),ps=String(g(o,'Payment Status')),ss=String(g(o,'Shipping Status'));
   openDrawer(`Order #${esc(id)}`,`
 ${pend?`<div class="box" style="background:var(--rose-l)"><h3 style="color:var(--rose)">Payment not verified yet</h3><p style="margin-bottom:10px">This is a UPI order. Check the transaction ID <b>${esc(g(o,'Transaction ID'))}</b> in your UPI app, then confirm. The order stays on hold until you do.</p><button class="btn sm" type="button" id="vPay"><i class="fa-solid fa-circle-check"></i>I verified the payment</button></div>`:''}
 <div class="box"><h3>Order status</h3><div class="sts" id="sts">${ORDER_STATUSES.map(s=>`<button class="chip" type="button" data-st="${s}" aria-pressed="${s===st}">${s}</button>`).join('')}</div></div>
 <div class="acts"><a class="btn wa sm" target="_blank" rel="noopener" href="https://wa.me/${waNum(phone)}?text=${encodeURIComponent(msg)}"><i class="fa-brands fa-whatsapp"></i>WhatsApp</a><a class="btn ghost sm" href="tel:${esc(phone.replace(/\s/g,''))}"><i class="fa-solid fa-phone"></i>Call</a><button class="btn ghost sm" type="button" id="cpAddr"><i class="fa-regular fa-copy"></i>Copy address</button></div>
-<div class="box"><h3>Customer</h3><dl class="kv"><dt>Name</dt><dd>${esc(name)}</dd><dt>Phone</dt><dd>${esc(phone)}</dd>${g(o,'Email')?`<dt>Email</dt><dd>${esc(g(o,'Email'))}</dd>`:''}<dt>Address</dt><dd>${esc(addr)}</dd><dt>Placed</dt><dd>${esc(g(o,'Date'))}</dd></dl></div>
+<div class="box"><h3>Customer</h3><dl class="kv"><dt>Name</dt><dd>${esc(name)}</dd><dt>Phone</dt><dd>${esc(phone)}</dd>${g(o,'Email')&&g(o,'Email')!==SHOP_EMAIL?`<dt>Email</dt><dd>${esc(g(o,'Email'))}</dd>`:''}<dt>Address</dt><dd>${esc(addr)}</dd><dt>Placed</dt><dd>${esc(g(o,'Date'))}</dd></dl></div>
 <div class="box items"><h3>Items</h3>${lines||'<p class="muted">No items recorded.</p>'}<div class="tot"><span>Total</span><span>${inr(num(g(o,'Subtotal')))}</span></div></div>
 <div class="box"><h3>Payment &amp; shipping</h3><dl class="kv"><dt>Method</dt><dd>${esc(g(o,'Payment Method'))}</dd>${ps?`<dt>Payment</dt><dd>${esc(ps)}</dd>`:''}${ss?`<dt>Shipping</dt><dd>${esc(ss)}</dd>`:''}${g(o,'Transaction ID')?`<dt>UPI txn ID</dt><dd>${esc(g(o,'Transaction ID'))}</dd>`:''}</dl></div>
 <div class="box"><h3>Shipping label <span class="hint">(4 × 6 in, PDF)</span></h3><div class="acts"><button class="btn sm" type="button" id="lblDl"><i class="fa-solid fa-file-arrow-down"></i>Download PDF</button><button class="btn ghost sm" type="button" id="lblPr"><i class="fa-solid fa-print"></i>Print</button></div></div>
