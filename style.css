@@ -32,16 +32,15 @@ p{color:var(--mute)}a{color:inherit}.sr{position:absolute;width:1px;height:1px;o
     display: none;
 }
 
-/* Mobile logo */
+/* Mobile logo: same shape as desktop, centred in the header */
 @media (max-width: 768px) {
-    .logo {
+    .hdr .logo {
         position: absolute;
         left: 50%;
         transform: translateX(-50%);
-        width: 75px;
-        height: 20px;
-        background-position: center;
-        background-size: 170% auto;
+        width: clamp(80px, calc(100vw - 280px), 100px);
+        height: auto;
+        aspect-ratio: 100 / 45;
         margin: 0;
     }
 }
@@ -148,7 +147,7 @@ html.lock .toast{bottom:100px}
 .opts{border:0;display:grid;gap:10px;padding:0}.opts legend{font-weight:500;font-size:.9rem;color:var(--moss);margin-bottom:6px}.opt{display:flex!important;flex-direction:row;gap:12px;align-items:flex-start;border:var(--bd);border-radius:16px;padding:14px;cursor:pointer;background:var(--paper)}.opt:has(input:checked){border-color:var(--leaf);background:#fff;box-shadow:0 0 0 2px var(--leaf) inset}.opt input{min-height:0!important;width:18px;height:18px;margin-top:4px;accent-color:var(--leaf-d)}.opt b{display:block;font-weight:600}.opt small{color:var(--mute);font-size:.85rem}
 #coSum h2{font-size:1.5rem;margin-bottom:12px}#coSum code,.empty code{background:var(--sage);padding:1px 6px;border-radius:6px}
 @media(max-width:1024px){.products{grid-template-columns:repeat(3,1fr)}.grid4{grid-template-columns:repeat(2,1fr)}.cartgrid{grid-template-columns:1fr 320px}}
-@media(max-width:860px){.menu-btn{display:grid}.dnav{display:none}.dnav+.acts,.acts{margin-left:auto}.hdr-in{gap:4px}.logo{font-size:1.3rem;margin-right:auto}.acts{gap:0;margin-right:-8px}
+@media(max-width:860px){.menu-btn{display:grid}.dnav{display:none}.dnav+.acts,.acts{margin-left:auto}.hdr-in{gap:4px}.logo{margin-right:auto}.acts{gap:0;margin-right:-8px}
 .hero,.split,.cgrid,.cartgrid{grid-template-columns:1fr}.hero{gap:28px}.hvis{max-width:380px}.products{grid-template-columns:repeat(2,1fr)}.fgrid{grid-template-columns:1fr 1fr}.sum{position:static}.grid3,.steps{grid-template-columns:1fr}}
 @media(max-width:480px){.products{gap:10px}.card{padding:8px 8px 12px}.card h3{font-size:1rem}.grid4{grid-template-columns:1fr 1fr;gap:16px}.line{grid-template-columns:68px 1fr}.line .sub{grid-column:2;text-align:left}.form .two{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr}.logo span{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
