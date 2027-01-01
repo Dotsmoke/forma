@@ -19,7 +19,7 @@ const DEMO=[
 ].map(r=>({id:r[0],name:r[0],price:r[1],mrp:r[2],image:U(r[3]),category:r[4],description:r[5],Recommended:r[6]}));
 DEMO[1].availableSizes='25 bags, 50 bags';
 /* Text that scrolls across the top of every page */
-const NOTICES=['Marsuki Ayurveda | Ancient Wisdom | Modern Living','Herbs sourced with care, prepared the traditional way',`Free delivery above ₹${CONFIG.FREE_SHIP_ABOVE}`];
+const NOTICES=['Marsuki Ayurveda ', 'Ancient Wisdom', ' Modern Living'];
 /* The 3 home page slides (portrait 9:16 images) */
 const SLIDES=[['images/hero_1.jpg','150 Years of Ayurvedic Heritage'],['images/hero_2.jpg','Ancient Wisdom. Modern Wellness.'],['images/hero_3.jpg','Rooted in Nature. Refined for Today.']];
 /* Social pages */
