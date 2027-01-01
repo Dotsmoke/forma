@@ -130,10 +130,10 @@ html.lock .toast{bottom:100px}
 .strip:hover .marq{animation-play-state:paused}@keyframes marq{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.strip{white-space:normal}.marq{width:auto;justify-content:center}.marq span{min-width:0;flex-wrap:wrap;justify-content:center}.marq span+span{display:none}}
 /* ---- Hero slider ---- */
-.slider{position:relative;width:100%;max-width:500px;margin-inline:auto}
+.slider{position:relative;width:100%;max-width:380px;margin-inline:auto}
 .track,.ptrack,.gtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .track::-webkit-scrollbar,.ptrack::-webkit-scrollbar,.gtrack::-webkit-scrollbar{display:none}
-.track{aspect-ratio:4/5;border-radius:999px 999px 24px 24px;background:linear-gradient(160deg,var(--leaf),var(--moss));box-shadow:var(--sh)}
+.track{aspect-ratio:9/16;border-radius:999px 999px 24px 24px;background:linear-gradient(160deg,var(--leaf),var(--moss));box-shadow:var(--sh)}
 .track img,.ptrack img,.gtrack img{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always}
 .track img{object-fit:cover}.track img.bad{visibility:hidden}
 .dots{display:flex;justify-content:center;gap:6px;pointer-events:none}.dots i{width:7px;height:7px;border-radius:9px;background:rgba(31,59,45,.3);transition:width .2s}.dots i.on{width:18px;background:var(--moss)}
@@ -162,3 +162,8 @@ body{padding-bottom:calc(var(--bbh) + env(safe-area-inset-bottom))}
 /* ---- Cart remove button ---- */
 .line .rm{display:block;margin:4px 0 0 auto;padding:6px 0;min-height:36px}
 @media(max-width:480px){.line .sub{display:flex;align-items:center;justify-content:space-between;gap:12px}.line .rm{margin:0}}
+
+/* ---- Social links & unavailable payment option ---- */
+.social{display:flex;gap:10px;margin-top:12px}
+.social a,.foot .social a{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;background:var(--sage);color:var(--moss);font-size:1.2rem;text-decoration:none}
+.opt.off{opacity:.45;cursor:not-allowed;filter:grayscale(1)}

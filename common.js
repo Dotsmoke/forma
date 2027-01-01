@@ -19,9 +19,12 @@ const DEMO=[
 ].map(r=>({id:r[0],name:r[0],price:r[1],mrp:r[2],image:U(r[3]),category:r[4],description:r[5],Recommended:r[6]}));
 DEMO[1].availableSizes='25 bags, 50 bags';
 /* Text that scrolls across the top of every page */
-const NOTICES=['Herbs sourced with care, prepared the traditional way',`Free delivery above ₹${CONFIG.FREE_SHIP_ABOVE}`,'Cash on delivery available'];
-/* The 3 home page slides: replace with your own photos, e.g. 'images/slide1.jpg' */
-const SLIDES=[U('photo-1515377905703-c4788e51af15'),U('photo-1544787219-7f47ccb76574'),U('photo-1608571423902-eed4a5ad8108')];
+const NOTICES=['Marsuki Ayurveda | Ancient Wisdom | Modern Living','Herbs sourced with care, prepared the traditional way',`Free delivery above ₹${CONFIG.FREE_SHIP_ABOVE}`];
+/* The 3 home page slides (portrait 9:16 images) */
+const SLIDES=[['images/hero_1.jpg','150 Years of Ayurvedic Heritage'],['images/hero_2.jpg','Ancient Wisdom. Modern Wellness.'],['images/hero_3.jpg','Rooted in Nature. Refined for Today.']];
+/* Social pages */
+const SOCIAL=[['Facebook','fa-facebook','https://www.facebook.com/profile.php?id=61575385384536'],['Instagram','fa-instagram','https://www.instagram.com/marsukiayurveda']];
+const socialLinks=()=>`<div class="social">${SOCIAL.map(x=>`<a href="${x[2]}" target="_blank" rel="noopener" aria-label="Marsuki on ${x[0]}"><i class="fa-brands ${x[1]}"></i></a>`).join('')}</div>`;
 
 /* ================= HELPERS ================= */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -57,12 +60,12 @@ function chrome(){
 <a class="ib" href="cart.html" aria-label="Cart"><i class="fa-solid fa-basket-shopping"></i><b data-cc></b></a></div></div>
 <div class="sbar" id="sbar" hidden><div class="wrap"><form id="sform" role="search"><label class="sr" for="q">Search products</label><input id="q" type="search" placeholder="Search herbs, oils, teas" autocomplete="off"><button class="btn" type="submit">Search</button></form></div></div></header>
 <div class="scrim" id="scrim" hidden></div>
-<aside class="mnav" id="mnav" aria-label="Menu"><div class="mnav-h"><a class="logo" href="index.html"><i class="fa-solid fa-leaf"></i>${CONFIG.BRAND}</a><button class="ib" id="menuClose" type="button" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button></div>${ml}<div class="mnav-f"><p><a href="policies.html">Our policies</a></p><p>${esc(CONFIG.EMAIL)}<br>${esc(CONFIG.PHONE)}</p></div></aside>`);
+<aside class="mnav" id="mnav" aria-label="Menu"><div class="mnav-h"><a class="logo" href="index.html"><i class="fa-solid fa-leaf"></i>${CONFIG.BRAND}</a><button class="ib" id="menuClose" type="button" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button></div>${ml}<div class="mnav-f"><p><a href="policies.html">Our policies</a></p><p>${esc(CONFIG.EMAIL)}<br>${esc(CONFIG.PHONE)}</p>${socialLinks()}</div></aside>`);
   document.body.insertAdjacentHTML('beforeend',`<footer class="foot"><div class="wrap fgrid">
 <div><a class="logo" href="index.html"><i class="fa-solid fa-leaf"></i>${CONFIG.BRAND}</a><p>Ayurvedic herbs, oils and rituals for everyday balance.</p></div>
 <div><h4>Shop</h4><a href="index.html#shop">All products</a><a href="wishlist.html">Wishlist</a><a href="cart.html">Cart</a></div>
 <div><h4>Company</h4><a href="about.html">About us</a><a href="contact.html">Contact us</a><a href="policies.html#privacy">Privacy policy</a><a href="policies.html#refund">Refund policy</a><a href="policies.html#shipping">Delivery &amp; shipping</a><a href="policies.html#terms">Terms and conditions</a></div>
-<div><h4>Reach us</h4><a href="mailto:${esc(CONFIG.EMAIL)}">${esc(CONFIG.EMAIL)}</a><a href="tel:${esc(CONFIG.PHONE.replace(/\s/g,''))}">${esc(CONFIG.PHONE)}</a><p>${esc(CONFIG.ADDRESS)}</p></div></div>
+<div><h4>Reach us</h4><a href="mailto:${esc(CONFIG.EMAIL)}">${esc(CONFIG.EMAIL)}</a><a href="tel:${esc(CONFIG.PHONE.replace(/\s/g,''))}">${esc(CONFIG.PHONE)}</a><p>${esc(CONFIG.ADDRESS)}</p>${socialLinks()}</div></div>
 <p class="wrap copy">© ${new Date().getFullYear()} ${CONFIG.BRAND}. Traditional wellness products; not intended to diagnose, treat or cure any disease. <a class="adm" href="admin.html" aria-label="Admin sign in"><i class="fa-solid fa-lock"></i></a></p></footer>`);
   const bb=[['index.html','Home','fa-house','home'],['index.html#shop','Shop','fa-store','shop'],['wishlist.html','Wishlist','fa-heart','wishlist','data-wc'],['cart.html','Cart','fa-basket-shopping','cart','data-cc'],['contact.html','Contact','fa-envelope','contact']];
   document.body.insertAdjacentHTML('beforeend',`<nav class="bbar" aria-label="Quick links">${bb.map(l=>`<a href="${l[0]}"${cur(l[3])}><span class="bi"><i class="fa-solid ${l[2]}"></i>${l[4]?`<b ${l[4]}></b>`:''}</span>${l[1]}</a>`).join('')}</nav>`);
@@ -92,7 +95,7 @@ function mark(t){const d=t.closest('.pimgw,.slider').querySelector('.dots');if(d
 /* scroll events don't bubble, so listen in the capture phase (covers cards added later) */
 document.addEventListener('scroll',e=>{const t=e.target;if(t.classList&&(t.classList.contains('track')||t.classList.contains('ptrack')))mark(t)},true);
 function heroSlider(){const t=$('#heroTrack');if(!t)return;
-  t.innerHTML=SLIDES.map((u,i)=>`<img src="${esc(u)}" alt=""${i?' loading="lazy"':''} onerror="this.classList.add('bad')">`).join('');
+  t.innerHTML=SLIDES.map(([u,a],i)=>`<img src="${esc(u)}" alt="${esc('Marsuki Ayurveda: '+a)}"${i?' loading="lazy"':''} onerror="this.classList.add('bad')">`).join('');
   t.insertAdjacentHTML('afterend',dots(SLIDES.length));mark(t);
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   let timer;const stop=()=>clearInterval(timer),go=()=>{stop();timer=setInterval(()=>{if(!document.hidden)t.scrollTo({left:(at(t)+1)%SLIDES.length*t.clientWidth,behavior:'smooth'})},3500)};
@@ -227,7 +230,8 @@ function initCheckout(){const c=getCart(),box=$('#coBox');
   let sub=0;const lines=c.map(i=>{sub+=i.price*i.qty;return `<div class="r"><span>${esc(i.name)}${i.size?' ('+esc(i.size)+')':''} × ${i.qty}</span><span>${inr(i.price*i.qty)}</span></div>`}).join('');
   const ship=sub>=CONFIG.FREE_SHIP_ABOVE?0:CONFIG.SHIPPING,total=sub+ship;
   $('#coSum').innerHTML=`<h2>Your order</h2>${lines}<div class="r"><span>Delivery</span><span>${ship?inr(ship):'Free'}</span></div><div class="r t"><span>Total</span><span>${inr(total)}</span></div>`;
-  $('#upiId').textContent=CONFIG.UPI_ID;
+  if(CONFIG.UPI_ID)$('#upiId').textContent=CONFIG.UPI_ID;
+  else $('#upiHint').innerHTML=`<a href="https://wa.me/${esc(CONFIG.WHATSAPP)}?text=${encodeURIComponent('Hello, please share your UPI ID for my order of '+inr(total))}" target="_blank" rel="noopener">Get our UPI ID on WhatsApp</a>, pay, then enter the transaction ID`;
   const f=$('#coForm'),pm=()=>f.pm.value;
   $$('input[name=pm]',f).forEach(r=>r.addEventListener('change',()=>{$('#txnWrap').hidden=pm()!=='UPI'}));
   f.addEventListener('submit',async e=>{e.preventDefault();const m=$('#coMsg'),v=Object.fromEntries(new FormData(f)),err=t=>{m.className='fmsg err';m.textContent=t};
